@@ -1,0 +1,25 @@
+id,schema,name,aliases,birth_date,countries,datasets,sanction_reason,risk_level
+OS-SYN-0001,Person,Viktor Kovalenko,Viktor Kovalienko;Victor Kovalenko,1974-06-18,NVR;SLV,synthetic_ofac_sdn;synthetic_eu_fsf,Cross-border procurement shell network (synthetic),CRITICAL
+OS-SYN-0002,Person,Tariq Al-Mansoor,Tariq Al Mansoor;Tarek Mansoor,1981-03-09,KLD,synthetic_un_sc_1267,Sanctioned arms intermediary (synthetic),CRITICAL
+OS-SYN-0003,Person,Elena Rostova,Yelena Rostova;Elena Rostov,1969-11-24,NVR,synthetic_eu_fsf;synthetic_pep_global,State-owned bank executive PEP (synthetic),HIGH
+OS-SYN-0004,Person,Marcus Vance,M. Vance;Markus Vance,1965-04-12,KLD,synthetic_interpol_red,Wire fraud conspiracy watchlist (synthetic),CRITICAL
+OS-SYN-0005,Person,Wei-Lin Chen,Chen Wei-Lin;Weilin Chen,1978-09-15,SLV,synthetic_apg_pep,Defense ministry deputy director PEP (synthetic),HIGH
+OS-SYN-0006,Person,Mateo Silva-Rojas,Mateo Silva;Mateo Rojas,1984-01-27,AUR,synthetic_latam_aml,Illicit bullion laundering syndicate (synthetic),CRITICAL
+OS-SYN-0007,Person,Nadia Haddad,Nadiya Haddad;Nadia Hadad,1976-08-03,KLD;VER,synthetic_ofac_sdn,Designated maritime logistics broker (synthetic),CRITICAL
+OS-SYN-0008,Person,Henrik Lindqvist,Henrik Lindquist,1962-12-05,VER,synthetic_eu_pep,Former treasury state secretary PEP (synthetic),HIGH
+OS-SYN-0009,Person,Darius Varga,Dariusz Varga,1987-05-19,SLV,synthetic_eu_fsf,Cyber-extortion infrastructure operator (synthetic),CRITICAL
+OS-SYN-0010,Person,Sora Takahashi,Sora Takahasi,1971-07-30,AUR,synthetic_apac_watchlist,Sanctions evasion freight forwarder (synthetic),HIGH
+OS-SYN-0011,Person,Amira Benali,Amina Benali;Amira Ben-Ali,1983-10-14,KLD,synthetic_un_consolidated,Dual-use avionics broker (synthetic),CRITICAL
+OS-SYN-0012,Person,Lukas Novak,Lucas Novak;Lukas Novack,1979-02-22,NVR,synthetic_eu_fsf,Designated energy conglomerate director (synthetic),CRITICAL
+OS-SYN-0013,Person,Claire Beaumont,Claire Beaumonte,1967-04-08,VER,synthetic_pep_global,Regional procurement commissioner PEP (synthetic),HIGH
+OS-SYN-0014,Person,Ibrahim Okafor,Ibraheem Okafor,1980-09-11,SLV,synthetic_uk_hmt,Illicit crude oil financing ring (synthetic),CRITICAL
+OS-SYN-0015,Person,Zoran Petrovic,Zoran Petrovich,1975-01-16,NVR,synthetic_ofac_sdn,Sanctioned defense contractor liaison (synthetic),CRITICAL
+OS-SYN-0016,Person,Hannah Lindstrom,Hanna Lindstrom,1990-06-25,VER,synthetic_nordic_pep,Parliamentary finance committee PEP (synthetic),MEDIUM
+OS-SYN-0017,Person,Rafael Mendoza-Cruz,Rafael Mendoza,1973-03-31,AUR,synthetic_ofac_sdn,Narcotics proceeds shell controller (synthetic),CRITICAL
+OS-SYN-0018,Person,Anastasia Volkov,Anastasiya Volkova,1982-11-07,NVR,synthetic_eu_fsf,Sanctioned sovereign fund trustee (synthetic),CRITICAL
+OS-SYN-0019,Person,Kofi Mensah-Bonsu,Kofi Mensah,1968-07-19,SLV,synthetic_pep_global,Central bank deputy governor PEP (synthetic),HIGH
+OS-SYN-0020,Person,Soren Halvorsen,Soeren Halvorsen,1985-08-29,VER,synthetic_watchlist_fraud,Synthetic identity mill operator (synthetic),HIGH
+OS-SYN-0021,Person,Fatima Al-Zahra,Fatima Zahra;Fatimah Al-Zahra,1977-12-13,KLD,synthetic_un_sc_1267,Sanctioned hawala clearing coordinator (synthetic),CRITICAL
+OS-SYN-0022,Person,Julian Mercer,J. Mercer,1966-05-02,AUR,synthetic_uk_hmt,Export control violator watchlist (synthetic),HIGH
+OS-SYN-0023,Person,Priya Subramanian,Priya Subramaniam,1988-02-09,SLV,synthetic_apac_pep,Public works minister senior advisor PEP (synthetic),MEDIUM
+OS-SYN-0024,Person,Oskar Jankowski,Oscar Jankowski,1972-10-21,NVR,synthetic_eu_fsf,Designated munitions logistics officer (synthetic),CRITICAL

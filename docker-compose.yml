@@ -1,0 +1,65 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: veritriage-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-veritriage}
+      POSTGRES_USER: ${POSTGRES_USER:-veritriage}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-veritriage_dev_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/app/db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-veritriage} -d ${POSTGRES_DB:-veritriage}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: veritriage-backend
+    environment:
+      VERITRIAGE_ENV: ${VERITRIAGE_ENV:-production}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-veritriage}:${POSTGRES_PASSWORD:-veritriage_dev_password}@postgres:5432/${POSTGRES_DB:-veritriage}
+      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5vl:7b}
+      OLLAMA_TEXT_MODEL: ${OLLAMA_TEXT_MODEL:-qwen2.5:14b}
+      LLM_FALLBACK_BASE_URL: ${LLM_FALLBACK_BASE_URL:-https://api.openai.com/v1}
+      LLM_FALLBACK_API_KEY: ${LLM_FALLBACK_API_KEY:-}
+      LLM_FALLBACK_MODEL: ${LLM_FALLBACK_MODEL:-gpt-4o-mini}
+      SANCTIONS_CSV_PATH: /app/data/sanctions/mock_opensanctions.csv
+      KYC_POLICY_PATH: /app/data/policies/kyc_policy_v1.md
+      SYNTHETIC_DATA_DIR: /app/data/synthetic
+      AUTO_SEED_ON_STARTUP: "true"
+      CORS_ORIGINS: '["http://localhost:5173","http://localhost:3000"]'
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: veritriage-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  pgdata:
